@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Food Tracker</string>
+
+    <string name="nav_today">Bugün</string>
+    <string name="nav_add">Ekle</string>
+    <string name="nav_report">Rapor</string>
+    <string name="nav_profile">Profil</string>
+
+    <string name="today_title">Bugün</string>
+    <string name="today_subtitle">Günlük kalori özetin ve öğünlerin burada görünecek.</string>
+    <string name="add_title">Öğün Ekle</string>
+    <string name="add_subtitle">Yemeğin fotoğrafını seç, uygulama tanısın ve kalorisini hesaplasın.</string>
+    <string name="report_title">Haftalık Rapor</string>
+    <string name="report_subtitle">Son 7 günün kalori ve su grafiği burada görünecek.</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_subtitle">Bilgilerini gir, günlük kalori hedefin hesaplansın.</string>
 </resources>
