@@ -2,4 +2,88 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="light_primary">#059669</color>
+    <color name="light_on_primary">#FFFFFF</color>
+    <color name="light_primary_container">#D1FAE5</color>
+    <color name="light_on_primary_container">#064E3B</color>
+    <color name="light_primary_inverse">#6EE7B7</color>
+
+    <color name="light_secondary">#0D9488</color>
+    <color name="light_on_secondary">#FFFFFF</color>
+    <color name="light_secondary_container">#CCFBF1</color>
+    <color name="light_on_secondary_container">#134E4A</color>
+
+    <color name="light_tertiary">#D97706</color>
+    <color name="light_on_tertiary">#FFFFFF</color>
+    <color name="light_tertiary_container">#FEF3C7</color>
+    <color name="light_on_tertiary_container">#78350F</color>
+
+    <color name="light_error">#E11D48</color>
+    <color name="light_on_error">#FFFFFF</color>
+    <color name="light_error_container">#FFE4E6</color>
+    <color name="light_on_error_container">#881337</color>
+
+    <color name="light_background">#F4F7F8</color>
+    <color name="light_on_background">#1F2937</color>
+    <color name="light_surface">#F4F7F8</color>
+    <color name="light_on_surface">#1F2937</color>
+    <color name="light_surface_variant">#E2E8F0</color>
+    <color name="light_on_surface_variant">#4B5563</color>
+    <color name="light_outline">#9CA3AF</color>
+    <color name="light_outline_variant">#CBD5E1</color>
+
+    <color name="light_surface_container_lowest">#FFFFFF</color>
+    <color name="light_surface_container_low">#F8FAFB</color>
+    <color name="light_surface_container">#FFFFFF</color>
+    <color name="light_surface_container_high">#EEF2F4</color>
+    <color name="light_surface_container_highest">#E2E8F0</color>
+    <color name="light_surface_bright">#F4F7F8</color>
+    <color name="light_surface_dim">#D9E0E4</color>
+    <color name="light_surface_inverse">#1F2937</color>
+    <color name="light_on_surface_inverse">#F1F5F9</color>
+
+    <color name="dark_primary">#10B981</color>
+    <color name="dark_on_primary">#003826</color>
+    <color name="dark_primary_container">#065F46</color>
+    <color name="dark_on_primary_container">#A7F3D0</color>
+    <color name="dark_primary_inverse">#059669</color>
+
+    <color name="dark_secondary">#14B8A6</color>
+    <color name="dark_on_secondary">#003731</color>
+    <color name="dark_secondary_container">#115E59</color>
+    <color name="dark_on_secondary_container">#CCFBF1</color>
+
+    <color name="dark_tertiary">#FBBF24</color>
+    <color name="dark_on_tertiary">#3F2E00</color>
+    <color name="dark_tertiary_container">#92400E</color>
+    <color name="dark_on_tertiary_container">#FEF3C7</color>
+
+    <color name="dark_error">#F43F5E</color>
+    <color name="dark_on_error">#4C0519</color>
+    <color name="dark_error_container">#9F1239</color>
+    <color name="dark_on_error_container">#FFE4E6</color>
+
+    <color name="dark_background">#0F1B2D</color>
+    <color name="dark_on_background">#E2E8F0</color>
+    <color name="dark_surface">#0F1B2D</color>
+    <color name="dark_on_surface">#E2E8F0</color>
+    <color name="dark_surface_variant">#1C2B42</color>
+    <color name="dark_on_surface_variant">#94A3B8</color>
+    <color name="dark_outline">#64748B</color>
+    <color name="dark_outline_variant">#334155</color>
+
+    <color name="dark_surface_container_lowest">#0B1524</color>
+    <color name="dark_surface_container_low">#142238</color>
+    <color name="dark_surface_container">#172640</color>
+    <color name="dark_surface_container_high">#1C2B42</color>
+    <color name="dark_surface_container_highest">#243552</color>
+    <color name="dark_surface_bright">#2A3B57</color>
+    <color name="dark_surface_dim">#0F1B2D</color>
+    <color name="dark_surface_inverse">#E2E8F0</color>
+    <color name="dark_on_surface_inverse">#1F2937</color>
+
+    <color name="health_good">#10B981</color>
+    <color name="health_warn">#F59E0B</color>
+    <color name="health_bad">#F43F5E</color>
 </resources>
