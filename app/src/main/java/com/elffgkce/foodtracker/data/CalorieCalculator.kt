@@ -22,4 +22,16 @@ object CalorieCalculator {
         val total = bmr(age, heightCm, weightKg, isMale) * factor
         return (total / 10).roundToInt() * 10
     }
+
+    fun bmi(heightCm: Int, weightKg: Double): Double {
+        val meters = heightCm / 100.0
+        return weightKg / (meters * meters)
+    }
+
+    fun bmiCategory(bmi: Double): Int = when {
+        bmi < 18.5 -> 0
+        bmi < 25.0 -> 1
+        bmi < 30.0 -> 2
+        else -> 3
+    }
 }

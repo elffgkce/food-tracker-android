@@ -13,5 +13,52 @@
     <string name="report_title">Haftalık Rapor</string>
     <string name="report_subtitle">Son 7 günün kalori ve su grafiği burada görünecek.</string>
     <string name="profile_title">Profil</string>
-    <string name="profile_subtitle">Bilgilerini gir, günlük kalori hedefin hesaplansın.</string>
+    <string name="profile_subtitle">Hedefin bilgilerine göre hesaplanır</string>
+
+    <string name="profile_goal_label">Günlük kalori hedefin</string>
+    <string name="profile_goal_empty">—</string>
+    <string name="profile_kcal">kcal</string>
+    <string name="profile_goal_hint">Bilgilerini girip kaydet, hedefin hesaplansın.</string>
+    <string name="profile_bmr_chip">BMR %1$d kcal</string>
+    <string name="profile_bmi_chip">BKİ %1$s · %2$s</string>
+
+    <string name="profile_body">Vücut bilgileri</string>
+    <string name="profile_age">Yaş</string>
+    <string name="profile_height">Boy</string>
+    <string name="profile_weight">Kilo</string>
+    <string name="profile_gender">Cinsiyet</string>
+    <string name="profile_female">Kadın</string>
+    <string name="profile_male">Erkek</string>
+    <string name="profile_activity">Hareket düzeyi</string>
+    <string name="profile_save">Kaydet</string>
+    <string name="profile_saved">Profil kaydedildi</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_kg">kg</string>
+
+    <string name="error_age">10–100 arası</string>
+    <string name="error_height">100–250 cm</string>
+    <string name="error_weight">30–300 kg</string>
+
+    <string-array name="activity_levels">
+        <item>Hareketsiz</item>
+        <item>Az aktif</item>
+        <item>Orta aktif</item>
+        <item>Çok aktif</item>
+        <item>Aşırı aktif</item>
+    </string-array>
+
+    <string-array name="activity_descriptions">
+        <item>Masa başı, çok az hareket</item>
+        <item>Haftada 1–3 gün spor</item>
+        <item>Haftada 3–5 gün spor</item>
+        <item>Haftada 6–7 gün spor</item>
+        <item>Ağır iş veya günde 2 antrenman</item>
+    </string-array>
+
+    <string-array name="bmi_categories">
+        <item>Zayıf</item>
+        <item>Normal</item>
+        <item>Fazla kilolu</item>
+        <item>Obez</item>
+    </string-array>
 </resources>
