@@ -7,13 +7,35 @@
     <string name="nav_profile">Profil</string>
 
     <string name="today_title">Bugün</string>
-    <string name="today_subtitle">Günlük kalori özetin ve öğünlerin burada görünecek.</string>
     <string name="add_title">Öğün Ekle</string>
     <string name="add_subtitle">Yemeğin fotoğrafını seç, uygulama tanısın ve kalorisini hesaplasın.</string>
     <string name="report_title">Haftalık Rapor</string>
     <string name="report_subtitle">Son 7 günün kalori ve su grafiği burada görünecek.</string>
     <string name="profile_title">Profil</string>
     <string name="profile_subtitle">Hedefin bilgilerine göre hesaplanır</string>
+
+    <string name="today_goal_small">/ %1$d kcal</string>
+    <string name="today_goal_chip">Hedef %1$d kcal</string>
+    <string name="today_remaining_chip">Kalan %1$d kcal</string>
+    <string name="today_over_chip">%1$d kcal fazla</string>
+
+    <string name="today_no_profile_title">Önce profilini oluştur</string>
+    <string name="today_no_profile_text">Günlük kalori hedefin profil bilgilerine göre hesaplanır.</string>
+    <string name="today_no_profile_action">Profile git</string>
+
+    <string name="today_meals">Öğünler</string>
+    <string name="today_meal_count">%1$d öğün</string>
+    <string name="today_empty_title">Henüz öğün eklemedin</string>
+    <string name="today_empty_text">Ekle sekmesinden yemeğinin fotoğrafını seç, kalorisi otomatik hesaplansın.</string>
+    <string name="today_empty_action">Öğün ekle</string>
+    <string name="meal_detail">%1$s · %2$d g · %3$s</string>
+    <string name="meal_kcal">%1$d kcal</string>
+
+    <string name="food_hamburger">Hamburger</string>
+    <string name="food_pizza">Pizza</string>
+    <string name="food_makarna">Makarna</string>
+    <string name="food_mercimek">Mercimek çorbası</string>
+    <string name="food_salata">Salata</string>
 
     <string name="profile_goal_label">Günlük kalori hedefin</string>
     <string name="profile_goal_empty">—</string>
