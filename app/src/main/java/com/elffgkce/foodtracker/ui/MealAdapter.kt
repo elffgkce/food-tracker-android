@@ -27,11 +27,9 @@ class MealAdapter : ListAdapter<Meal, MealAdapter.MealViewHolder>(DIFF) {
         val context = holder.itemView.context
         val b = holder.binding
 
-        val nameRes = foodNameRes(meal.foodKey)
-        val name = if (nameRes != 0) context.getString(nameRes)
-        else meal.foodKey.replaceFirstChar { it.uppercase() }
-
+        val name = FoodLabels.name(context, meal.foodKey)
         val healthColor = ContextCompat.getColor(context, healthColorRes(meal.health))
+
         b.textInitial.text = name.first().uppercase()
         b.textInitial.setTextColor(healthColor)
         b.textInitial.backgroundTintList =
@@ -42,15 +40,6 @@ class MealAdapter : ListAdapter<Meal, MealAdapter.MealViewHolder>(DIFF) {
             R.string.meal_detail, meal.portion, meal.grams, DateUtils.time(meal.timestamp)
         )
         b.textKcal.text = context.getString(R.string.meal_kcal, meal.calories)
-    }
-
-    private fun foodNameRes(key: String): Int = when (key) {
-        "hamburger" -> R.string.food_hamburger
-        "pizza" -> R.string.food_pizza
-        "makarna" -> R.string.food_makarna
-        "mercimek" -> R.string.food_mercimek
-        "salata" -> R.string.food_salata
-        else -> 0
     }
 
     private fun healthColorRes(health: String): Int = when (health) {

@@ -22,6 +22,17 @@
     <string name="add_photo_error">Fotoğraf açılamadı, başka bir fotoğraf dene.</string>
     <string name="add_camera_missing">Bu cihazda kamera uygulaması bulunamadı.</string>
 
+    <string name="add_analyzing">Fotoğraf inceleniyor…</string>
+    <string name="add_result_label">Tanınan yemek</string>
+    <string name="add_confidence">%%%1$d</string>
+    <string name="add_probabilities">Olasılıklar</string>
+    <string name="add_low_confidence">Emin değilim. Tabağın tamamının göründüğü, iyi ışıkta çekilmiş başka bir fotoğraf dene.</string>
+    <string name="add_model_error">Yemek tanınamadı, tekrar dene.</string>
+    <string name="add_wrong_food">Yemek doğru değil mi?</string>
+    <string name="add_change">Değiştir</string>
+    <string name="add_choose_food">Doğru yemeği seç</string>
+    <string name="add_manual">Elle seçildi</string>
+
     <string name="today_goal_small">/ %1$d kcal</string>
     <string name="today_goal_chip">Hedef %1$d kcal</string>
     <string name="today_remaining_chip">Kalan %1$d kcal</string>
