@@ -9,12 +9,16 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
 import androidx.core.view.isVisible
+import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.elffgkce.foodtracker.R
+import com.elffgkce.foodtracker.data.NutritionRepository
 import com.elffgkce.foodtracker.databinding.FragmentAddBinding
 import com.elffgkce.foodtracker.databinding.ItemProbabilityBinding
 import com.elffgkce.foodtracker.ml.FoodRecognizer
@@ -40,6 +44,7 @@ class AddFragment : Fragment(R.layout.fragment_add) {
     private var predictions: List<Prediction> = emptyList()
     private var selectedKey: String? = null
     private var manualSelection = false
+    private var portionIndex = 1
 
     private val pickPhoto =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -67,6 +72,15 @@ class AddFragment : Fragment(R.layout.fragment_add) {
         }
         binding.buttonCamera.setOnClickListener { openCamera() }
         binding.buttonChange.setOnClickListener { showChangeDialog() }
+        binding.togglePortion.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            portionIndex = when (checkedId) {
+                R.id.button_small -> 0
+                R.id.button_large -> 2
+                else -> 1
+            }
+            renderPortion()
+        }
 
         val restored = photoUri
         if (restored != null) showPhoto(restored) else showEmpty()
@@ -123,12 +137,15 @@ class AddFragment : Fragment(R.layout.fragment_add) {
         binding.cardResult.isVisible = true
         binding.layoutAnalyzing.isVisible = true
         binding.layoutResult.isVisible = false
+        binding.cardPortion.isVisible = false
     }
 
     private fun showResult(result: List<Prediction>) {
         predictions = result
         selectedKey = result.first().label
         manualSelection = false
+        portionIndex = 1
+        binding.togglePortion.check(R.id.button_medium)
 
         binding.layoutAnalyzing.isVisible = false
         binding.layoutResult.isVisible = true
@@ -147,6 +164,11 @@ class AddFragment : Fragment(R.layout.fragment_add) {
     }
 
     private fun renderSelection() {
+        renderHeader()
+        renderPortion()
+    }
+
+    private fun renderHeader() {
         val key = selectedKey ?: return
         val top = predictions.firstOrNull() ?: return
 
@@ -172,6 +194,53 @@ class AddFragment : Fragment(R.layout.fragment_add) {
             binding.textConfidence.backgroundTintList = null
             binding.textConfidence.setTextColor(color(MaterialR.attr.colorOnPrimaryContainer))
         }
+    }
+
+    private fun renderPortion() {
+        val context = requireContext()
+        val key = selectedKey
+        val info = if (key != null) NutritionRepository.get(context, key) else null
+        if (info == null) {
+            binding.cardPortion.isVisible = false
+            return
+        }
+
+        val grams = (info.portionGrams * PORTION_FACTORS[portionIndex]).roundToInt()
+        val calories = info.caloriesFor(grams)
+
+        binding.cardPortion.isVisible = true
+        binding.textCalories.text = calories.toString()
+        binding.textGrams.text = getString(R.string.portion_detail, grams)
+
+        val healthColor = ContextCompat.getColor(
+            context,
+            when (info.health) {
+                "good" -> R.color.health_good
+                "warn" -> R.color.health_warn
+                else -> R.color.health_bad
+            }
+        )
+        val titleRes = when (info.health) {
+            "good" -> R.string.health_good
+            "warn" -> R.string.health_warn
+            else -> R.string.health_bad
+        }
+
+        binding.layoutHealth.backgroundTintList =
+            ColorStateList.valueOf(ColorUtils.setAlphaComponent(healthColor, 40))
+        binding.imageHealth.setImageResource(
+            if (info.health == "good") R.drawable.ic_health_good else R.drawable.ic_health_alert
+        )
+        ImageViewCompat.setImageTintList(binding.imageHealth, ColorStateList.valueOf(healthColor))
+        binding.textHealthTitle.text = getString(titleRes)
+        binding.textHealthTitle.setTextColor(healthColor)
+        binding.textAdvice.text = info.advice
+
+        val showAlternative = info.health != "good"
+        binding.dividerAlternative.isVisible = showAlternative
+        binding.dividerAlternative.setBackgroundColor(ColorUtils.setAlphaComponent(healthColor, 70))
+        binding.textAlternative.isVisible = showAlternative
+        binding.textAlternative.text = getString(R.string.health_alternative, info.alternative)
     }
 
     private fun showChangeDialog() {
@@ -201,6 +270,7 @@ class AddFragment : Fragment(R.layout.fragment_add) {
         binding.imagePhoto.isVisible = false
         binding.layoutPlaceholder.isVisible = true
         binding.cardResult.isVisible = false
+        binding.cardPortion.isVisible = false
     }
 
     private fun percent(confidence: Float): Int = (confidence * 100).roundToInt()
@@ -222,5 +292,6 @@ class AddFragment : Fragment(R.layout.fragment_add) {
         private const val KEY_PHOTO = "photo_uri"
         private const val KEY_CAMERA = "camera_uri"
         private const val LOW_CONFIDENCE = 0.9f
+        private val PORTION_FACTORS = floatArrayOf(0.7f, 1.0f, 1.4f)
     }
 }

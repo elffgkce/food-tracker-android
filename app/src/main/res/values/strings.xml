@@ -33,6 +33,17 @@
     <string name="add_choose_food">Doğru yemeği seç</string>
     <string name="add_manual">Elle seçildi</string>
 
+    <string name="portion_title">Porsiyon</string>
+    <string name="portion_small">Küçük</string>
+    <string name="portion_medium">Orta</string>
+    <string name="portion_large">Büyük</string>
+    <string name="portion_detail">kcal · %1$d g</string>
+
+    <string name="health_good">Sağlıklı</string>
+    <string name="health_warn">Dikkatli</string>
+    <string name="health_bad">Sağlıksız</string>
+    <string name="health_alternative">Daha sağlıklı: %1$s</string>
+
     <string name="today_goal_small">/ %1$d kcal</string>
     <string name="today_goal_chip">Hedef %1$d kcal</string>
     <string name="today_remaining_chip">Kalan %1$d kcal</string>
