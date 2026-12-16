@@ -1,9 +1,14 @@
 package com.elffgkce.foodtracker.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.content.res.ColorStateList
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -17,6 +22,7 @@ import com.elffgkce.foodtracker.data.CalorieCalculator
 import com.elffgkce.foodtracker.data.Profile
 import com.elffgkce.foodtracker.databinding.FragmentProfileBinding
 import com.elffgkce.foodtracker.databinding.ItemActivityLevelBinding
+import com.elffgkce.foodtracker.reminder.ReminderScheduler
 import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -30,6 +36,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
     private val activityItems = mutableListOf<ItemActivityLevelBinding>()
     private var selectedActivity = 1
+    private var pendingMealReminder: Boolean? = null
 
     private val activityIcons = intArrayOf(
         R.drawable.ic_activity_sedentary,
@@ -38,6 +45,18 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         R.drawable.ic_activity_active,
         R.drawable.ic_activity_extra
     )
+
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val isMeal = pendingMealReminder ?: return@registerForActivityResult
+            pendingMealReminder = null
+            if (granted) {
+                applyReminder(isMeal, true)
+            } else {
+                if (isMeal) binding.switchMeal.isChecked = false else binding.switchWater.isChecked = false
+                Toast.makeText(requireContext(), R.string.reminders_permission_denied, Toast.LENGTH_LONG).show()
+            }
+        }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -48,8 +67,45 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         binding.inputWeight.doOnTextChanged { _, _, _, _ -> binding.layoutWeight.error = null }
 
         setupActivityList()
+        setupReminders()
         binding.buttonSave.setOnClickListener { saveProfile() }
         loadProfile()
+    }
+
+    private fun setupReminders() {
+        val context = requireContext()
+        binding.switchMeal.isChecked = ReminderScheduler.isMealEnabled(context)
+        binding.switchWater.isChecked = ReminderScheduler.isWaterEnabled(context)
+
+        binding.switchMeal.setOnCheckedChangeListener { _, checked -> onReminderToggled(true, checked) }
+        binding.switchWater.setOnCheckedChangeListener { _, checked -> onReminderToggled(false, checked) }
+    }
+
+    private fun onReminderToggled(isMeal: Boolean, checked: Boolean) {
+        if (!checked) {
+            applyReminder(isMeal, false)
+            return
+        }
+        if (needsNotificationPermission()) {
+            pendingMealReminder = isMeal
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            applyReminder(isMeal, true)
+        }
+    }
+
+    private fun needsNotificationPermission(): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+
+    private fun applyReminder(isMeal: Boolean, enabled: Boolean) {
+        val context = requireContext().applicationContext
+        if (isMeal) {
+            ReminderScheduler.setMealEnabled(context, enabled)
+        } else {
+            ReminderScheduler.setWaterEnabled(context, enabled)
+        }
     }
 
     private fun setupActivityList() {
