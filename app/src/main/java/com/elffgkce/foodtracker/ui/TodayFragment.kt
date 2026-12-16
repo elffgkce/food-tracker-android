@@ -19,6 +19,7 @@ import com.elffgkce.foodtracker.data.AppDatabase
 import com.elffgkce.foodtracker.data.DateUtils
 import com.elffgkce.foodtracker.data.Meal
 import com.elffgkce.foodtracker.data.Profile
+import com.elffgkce.foodtracker.data.WaterEntry
 import com.elffgkce.foodtracker.databinding.FragmentTodayBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.color.MaterialColors
@@ -44,26 +45,32 @@ class TodayFragment : Fragment(R.layout.fragment_today) {
         binding.listMeals.adapter = mealAdapter
         binding.buttonGoProfile.setOnClickListener { openTab(R.id.nav_profile) }
         binding.buttonAddMeal.setOnClickListener { openTab(R.id.nav_add) }
+        binding.buttonWaterAdd.setOnClickListener { addWater() }
+        binding.buttonWaterUndo.setOnClickListener { undoWater() }
         setupSwipeToDelete()
 
         val db = AppDatabase.getInstance(requireContext())
+        val today = DateUtils.today()
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 combine(
                     db.profileDao().observe(),
-                    db.mealDao().observeByDate(DateUtils.today())
-                ) { profile, meals -> profile to meals }
-                    .collect { (profile, meals) -> render(profile, meals) }
+                    db.mealDao().observeByDate(today),
+                    db.waterDao().observeTotal(today)
+                ) { profile, meals, water -> Triple(profile, meals, water) }
+                    .collect { (profile, meals, water) -> render(profile, meals, water) }
             }
         }
     }
 
-    private fun render(profile: Profile?, meals: List<Meal>) {
+    private fun render(profile: Profile?, meals: List<Meal>, water: Int) {
         val eaten = meals.sumOf { it.calories }
 
         binding.cardNoProfile.isVisible = profile == null
         binding.cardRing.isVisible = profile != null
         if (profile != null) showRing(eaten, profile.dailyGoal)
+
+        showWater(water, waterGoal(profile))
 
         mealAdapter.submitList(meals)
         binding.listMeals.isVisible = meals.isNotEmpty()
@@ -94,6 +101,38 @@ class TodayFragment : Fragment(R.layout.fragment_today) {
             chip.backgroundTintList = null
             chip.setTextColor(color(MaterialR.attr.colorOnPrimaryContainer))
         }
+    }
+
+    private fun waterGoal(profile: Profile?): Int {
+        if (profile == null) return DEFAULT_WATER_GOAL
+        return (profile.weightKg * WATER_PER_KG / 100.0).roundToInt() * 100
+    }
+
+    private fun showWater(total: Int, goal: Int) {
+        binding.textWaterAmount.text = total.toString()
+        binding.textWaterDetail.text = if (total >= goal) {
+            getString(R.string.water_done)
+        } else {
+            getString(R.string.water_detail, total / GLASS_ML, goal)
+        }
+        binding.progressWater.max = goal
+        binding.progressWater.setProgressCompat(min(total, goal), true)
+        binding.buttonWaterUndo.isEnabled = total > 0
+    }
+
+    private fun addWater() {
+        val dao = AppDatabase.getInstance(requireContext().applicationContext).waterDao()
+        val entry = WaterEntry(
+            amountMl = GLASS_ML,
+            date = DateUtils.today(),
+            timestamp = System.currentTimeMillis()
+        )
+        lifecycleScope.launch { dao.insert(entry) }
+    }
+
+    private fun undoWater() {
+        val dao = AppDatabase.getInstance(requireContext().applicationContext).waterDao()
+        lifecycleScope.launch { dao.deleteLast(DateUtils.today()) }
     }
 
     private fun setupSwipeToDelete() {
@@ -176,5 +215,11 @@ class TodayFragment : Fragment(R.layout.fragment_today) {
         super.onDestroyView()
         binding.listMeals.adapter = null
         _binding = null
+    }
+
+    companion object {
+        private const val GLASS_ML = 250
+        private const val WATER_PER_KG = 35
+        private const val DEFAULT_WATER_GOAL = 2000
     }
 }

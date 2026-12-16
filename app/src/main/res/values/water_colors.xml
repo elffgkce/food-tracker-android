@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="water">#1F6FC5</color>
+    <color name="water_container">#DCEBFB</color>
+    <color name="on_water">#FFFFFF</color>
+</resources>
