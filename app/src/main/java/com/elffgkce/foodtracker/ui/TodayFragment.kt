@@ -1,13 +1,19 @@
 package com.elffgkce.foodtracker.ui
 
 import android.content.res.ColorStateList
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
 import android.os.Bundle
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.RecyclerView
 import com.elffgkce.foodtracker.R
 import com.elffgkce.foodtracker.data.AppDatabase
 import com.elffgkce.foodtracker.data.DateUtils
@@ -16,9 +22,11 @@ import com.elffgkce.foodtracker.data.Profile
 import com.elffgkce.foodtracker.databinding.FragmentTodayBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.color.MaterialColors
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlin.math.min
+import kotlin.math.roundToInt
 import com.google.android.material.R as MaterialR
 
 class TodayFragment : Fragment(R.layout.fragment_today) {
@@ -36,6 +44,7 @@ class TodayFragment : Fragment(R.layout.fragment_today) {
         binding.listMeals.adapter = mealAdapter
         binding.buttonGoProfile.setOnClickListener { openTab(R.id.nav_profile) }
         binding.buttonAddMeal.setOnClickListener { openTab(R.id.nav_add) }
+        setupSwipeToDelete()
 
         val db = AppDatabase.getInstance(requireContext())
         viewLifecycleOwner.lifecycleScope.launch {
@@ -85,6 +94,76 @@ class TodayFragment : Fragment(R.layout.fragment_today) {
             chip.backgroundTintList = null
             chip.setTextColor(color(MaterialR.attr.colorOnPrimaryContainer))
         }
+    }
+
+    private fun setupSwipeToDelete() {
+        val context = requireContext()
+        val density = resources.displayMetrics.density
+        val radius = 18 * density
+        val iconSize = (24 * density).roundToInt()
+        val iconMargin = (20 * density).roundToInt()
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = color(androidx.appcompat.R.attr.colorError)
+        }
+        val icon = ContextCompat.getDrawable(context, R.drawable.ic_delete)?.mutate()?.apply {
+            setTint(color(MaterialR.attr.colorOnError))
+        }
+
+        val callback = object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
+
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean = false
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
+                val position = viewHolder.bindingAdapterPosition
+                if (position == RecyclerView.NO_POSITION) return
+                deleteMeal(mealAdapter.currentList[position])
+            }
+
+            override fun onChildDraw(
+                c: Canvas,
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                dX: Float,
+                dY: Float,
+                actionState: Int,
+                isCurrentlyActive: Boolean
+            ) {
+                val item = viewHolder.itemView
+                if (dX < 0) {
+                    val rect = RectF(
+                        item.left.toFloat(),
+                        item.top.toFloat(),
+                        item.right.toFloat(),
+                        item.bottom.toFloat()
+                    )
+                    c.drawRoundRect(rect, radius, radius, paint)
+
+                    icon?.let {
+                        val top = item.top + (item.height - iconSize) / 2
+                        val right = item.right - iconMargin
+                        it.setBounds(right - iconSize, top, right, top + iconSize)
+                        it.draw(c)
+                    }
+                }
+                super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
+            }
+        }
+
+        ItemTouchHelper(callback).attachToRecyclerView(binding.listMeals)
+    }
+
+    private fun deleteMeal(meal: Meal) {
+        val dao = AppDatabase.getInstance(requireContext().applicationContext).mealDao()
+        lifecycleScope.launch { dao.delete(meal) }
+
+        Snackbar.make(binding.root, R.string.today_meal_deleted, Snackbar.LENGTH_LONG)
+            .setAnchorView(requireActivity().findViewById<View>(R.id.bottom_nav))
+            .setAction(R.string.today_undo) { lifecycleScope.launch { dao.insert(meal) } }
+            .show()
     }
 
     private fun openTab(itemId: Int) {

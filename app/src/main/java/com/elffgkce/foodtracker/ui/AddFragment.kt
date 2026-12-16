@@ -18,18 +18,24 @@ import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.elffgkce.foodtracker.R
+import com.elffgkce.foodtracker.data.AppDatabase
+import com.elffgkce.foodtracker.data.DateUtils
+import com.elffgkce.foodtracker.data.FoodInfo
+import com.elffgkce.foodtracker.data.Meal
 import com.elffgkce.foodtracker.data.NutritionRepository
 import com.elffgkce.foodtracker.databinding.FragmentAddBinding
 import com.elffgkce.foodtracker.databinding.ItemProbabilityBinding
 import com.elffgkce.foodtracker.ml.FoodRecognizer
 import com.elffgkce.foodtracker.ml.ImageLoader
 import com.elffgkce.foodtracker.ml.Prediction
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Calendar
 import kotlin.math.roundToInt
 import com.google.android.material.R as MaterialR
 
@@ -45,6 +51,7 @@ class AddFragment : Fragment(R.layout.fragment_add) {
     private var selectedKey: String? = null
     private var manualSelection = false
     private var portionIndex = 1
+    private var mealTypeIndex = 3
 
     private val pickPhoto =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -72,6 +79,11 @@ class AddFragment : Fragment(R.layout.fragment_add) {
         }
         binding.buttonCamera.setOnClickListener { openCamera() }
         binding.buttonChange.setOnClickListener { showChangeDialog() }
+        binding.buttonSave.setOnClickListener { saveMeal() }
+        binding.chipGroupMealType.setOnCheckedStateChangeListener { _, checkedIds ->
+            val id = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
+            mealTypeIndex = MEAL_TYPE_CHIPS.indexOf(id).coerceAtLeast(0)
+        }
         binding.togglePortion.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
             portionIndex = when (checkedId) {
@@ -146,6 +158,8 @@ class AddFragment : Fragment(R.layout.fragment_add) {
         manualSelection = false
         portionIndex = 1
         binding.togglePortion.check(R.id.button_medium)
+        mealTypeIndex = mealTypeForNow()
+        binding.chipGroupMealType.check(MEAL_TYPE_CHIPS[mealTypeIndex])
 
         binding.layoutAnalyzing.isVisible = false
         binding.layoutResult.isVisible = true
@@ -162,6 +176,14 @@ class AddFragment : Fragment(R.layout.fragment_add) {
             row.progress.setProgressCompat(value, true)
         }
     }
+
+    private fun mealTypeForNow(): Int =
+        when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
+            in 5..10 -> 0
+            in 11..15 -> 1
+            in 16..21 -> 2
+            else -> 3
+        }
 
     private fun renderSelection() {
         renderHeader()
@@ -196,16 +218,23 @@ class AddFragment : Fragment(R.layout.fragment_add) {
         }
     }
 
+    private fun currentFood(): FoodInfo? {
+        val key = selectedKey ?: return null
+        return NutritionRepository.get(requireContext(), key)
+    }
+
+    private fun gramsFor(info: FoodInfo): Int =
+        (info.portionGrams * PORTION_FACTORS[portionIndex]).roundToInt()
+
     private fun renderPortion() {
         val context = requireContext()
-        val key = selectedKey
-        val info = if (key != null) NutritionRepository.get(context, key) else null
+        val info = currentFood()
         if (info == null) {
             binding.cardPortion.isVisible = false
             return
         }
 
-        val grams = (info.portionGrams * PORTION_FACTORS[portionIndex]).roundToInt()
+        val grams = gramsFor(info)
         val calories = info.caloriesFor(grams)
 
         binding.cardPortion.isVisible = true
@@ -241,6 +270,39 @@ class AddFragment : Fragment(R.layout.fragment_add) {
         binding.dividerAlternative.setBackgroundColor(ColorUtils.setAlphaComponent(healthColor, 70))
         binding.textAlternative.isVisible = showAlternative
         binding.textAlternative.text = getString(R.string.health_alternative, info.alternative)
+    }
+
+    private fun saveMeal() {
+        val key = selectedKey ?: return
+        val info = currentFood() ?: return
+        val appContext = requireContext().applicationContext
+
+        val grams = gramsFor(info)
+        val meal = Meal(
+            foodKey = key,
+            portion = getString(PORTION_LABELS[portionIndex]),
+            grams = grams,
+            calories = info.caloriesFor(grams),
+            health = info.health,
+            confidence = predictions.firstOrNull { it.label == key }?.confidence ?: 0f,
+            date = DateUtils.today(),
+            timestamp = System.currentTimeMillis(),
+            mealType = MEAL_TYPE_CODES[mealTypeIndex]
+        )
+
+        binding.buttonSave.isEnabled = false
+        viewLifecycleOwner.lifecycleScope.launch {
+            AppDatabase.getInstance(appContext).mealDao().insert(meal)
+            Toast.makeText(appContext, R.string.add_saved, Toast.LENGTH_SHORT).show()
+
+            photoUri = null
+            pendingCameraUri = null
+            showEmpty()
+            binding.buttonSave.isEnabled = true
+
+            requireActivity().findViewById<BottomNavigationView>(R.id.bottom_nav)
+                .selectedItemId = R.id.nav_today
+        }
     }
 
     private fun showChangeDialog() {
@@ -293,5 +355,17 @@ class AddFragment : Fragment(R.layout.fragment_add) {
         private const val KEY_CAMERA = "camera_uri"
         private const val LOW_CONFIDENCE = 0.9f
         private val PORTION_FACTORS = floatArrayOf(0.7f, 1.0f, 1.4f)
+        private val PORTION_LABELS = intArrayOf(
+            R.string.portion_small,
+            R.string.portion_medium,
+            R.string.portion_large
+        )
+        private val MEAL_TYPE_CODES = arrayOf("breakfast", "lunch", "dinner", "snack")
+        private val MEAL_TYPE_CHIPS = intArrayOf(
+            R.id.chip_breakfast,
+            R.id.chip_lunch,
+            R.id.chip_dinner,
+            R.id.chip_snack
+        )
     }
 }

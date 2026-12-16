@@ -16,4 +16,13 @@ object FoodLabels {
         }
         return if (res != 0) context.getString(res) else key.replaceFirstChar { it.uppercase() }
     }
+
+    fun mealType(context: Context, code: String): String = context.getString(
+        when (code) {
+            "breakfast" -> R.string.meal_breakfast
+            "lunch" -> R.string.meal_lunch
+            "dinner" -> R.string.meal_dinner
+            else -> R.string.meal_snack
+        }
+    )
 }

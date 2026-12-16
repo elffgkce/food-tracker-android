@@ -32,6 +32,13 @@
     <string name="add_change">Değiştir</string>
     <string name="add_choose_food">Doğru yemeği seç</string>
     <string name="add_manual">Elle seçildi</string>
+    <string name="add_save">Öğünü kaydet</string>
+    <string name="add_saved">Öğün kaydedildi</string>
+
+    <string name="meal_breakfast">Kahvaltı</string>
+    <string name="meal_lunch">Öğle</string>
+    <string name="meal_dinner">Akşam</string>
+    <string name="meal_snack">Ara öğün</string>
 
     <string name="portion_title">Porsiyon</string>
     <string name="portion_small">Küçük</string>
@@ -58,7 +65,9 @@
     <string name="today_empty_title">Henüz öğün eklemedin</string>
     <string name="today_empty_text">Ekle sekmesinden yemeğinin fotoğrafını seç, kalorisi otomatik hesaplansın.</string>
     <string name="today_empty_action">Öğün ekle</string>
-    <string name="meal_detail">%1$s · %2$d g · %3$s</string>
+    <string name="today_meal_deleted">Öğün silindi</string>
+    <string name="today_undo">Geri al</string>
+    <string name="meal_detail">%1$s · %2$s · %3$d g · %4$s</string>
     <string name="meal_kcal">%1$d kcal</string>
 
     <string name="food_hamburger">Hamburger</string>

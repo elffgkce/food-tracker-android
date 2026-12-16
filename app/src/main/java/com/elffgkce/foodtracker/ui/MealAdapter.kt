@@ -37,7 +37,11 @@ class MealAdapter : ListAdapter<Meal, MealAdapter.MealViewHolder>(DIFF) {
 
         b.textName.text = name
         b.textDetail.text = context.getString(
-            R.string.meal_detail, meal.portion, meal.grams, DateUtils.time(meal.timestamp)
+            R.string.meal_detail,
+            FoodLabels.mealType(context, meal.mealType),
+            meal.portion,
+            meal.grams,
+            DateUtils.time(meal.timestamp)
         )
         b.textKcal.text = context.getString(R.string.meal_kcal, meal.calories)
     }

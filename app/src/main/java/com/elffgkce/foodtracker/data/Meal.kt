@@ -13,5 +13,6 @@ data class Meal(
     val health: String,
     val confidence: Float,
     val date: String,
-    val timestamp: Long
+    val timestamp: Long,
+    val mealType: String
 )
