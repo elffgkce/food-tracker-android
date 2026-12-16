@@ -17,4 +17,7 @@ interface MealDao {
 
     @Query("SELECT * FROM meals WHERE date = :date ORDER BY timestamp DESC")
     fun observeByDate(date: String): Flow<List<Meal>>
+
+    @Query("SELECT * FROM meals WHERE date BETWEEN :from AND :to")
+    fun observeBetween(from: String, to: String): Flow<List<Meal>>
 }

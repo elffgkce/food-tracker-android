@@ -10,7 +10,6 @@
     <string name="add_title">Öğün Ekle</string>
     <string name="add_subtitle">Fotoğrafını seç, yemeğini tanıyalım</string>
     <string name="report_title">Haftalık Rapor</string>
-    <string name="report_subtitle">Son 7 günün kalori ve su grafiği burada görünecek.</string>
     <string name="profile_title">Profil</string>
     <string name="profile_subtitle">Hedefin bilgilerine göre hesaplanır</string>
 
@@ -76,6 +75,32 @@
     <string name="today_undo">Geri al</string>
     <string name="meal_detail">%1$s · %2$s · %3$d g · %4$s</string>
     <string name="meal_kcal">%1$d kcal</string>
+
+    <string name="report_range">%1$s – %2$s</string>
+    <string name="report_today">Bugün</string>
+    <string name="report_avg_kcal">Ort. kalori</string>
+    <string name="report_goal_days">Hedefte</string>
+    <string name="report_avg_water">Ort. su</string>
+    <string name="report_days_value">%1$d / 7</string>
+    <string name="report_unit_kcal_day">kcal / gün</string>
+    <string name="report_unit_day">gün</string>
+    <string name="report_unit_liter_day">litre / gün</string>
+    <string name="report_unit_ml_day">ml / gün</string>
+    <string name="report_empty_value">—</string>
+    <string name="report_tab_kcal">Kalori</string>
+    <string name="report_tab_water">Su</string>
+    <string name="report_average">Ortalama</string>
+    <string name="report_goal_kcal">Hedef %1$d kcal</string>
+    <string name="report_goal_water">Hedef %1$d ml</string>
+    <string name="report_legend_ok">Hedefte</string>
+    <string name="report_legend_over">Hedefi aştı</string>
+    <string name="report_chart_description">Son 7 günün grafiği</string>
+    <string name="report_health_title">Bu hafta yediklerin</string>
+    <string name="report_health_total">%1$d öğün</string>
+    <string name="report_health_good">Sağlıklı %%%1$d</string>
+    <string name="report_health_warn">Dikkatli %%%1$d</string>
+    <string name="report_health_bad">Sağlıksız %%%1$d</string>
+    <string name="report_health_empty">Bu hafta henüz öğün eklemedin.</string>
 
     <string name="food_hamburger">Hamburger</string>
     <string name="food_pizza">Pizza</string>
