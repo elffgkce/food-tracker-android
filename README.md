@@ -8,9 +8,9 @@ Kotlin ve XML arayüzlerle geliştirilmiş bir Android uygulamasıdır. İnterne
 
 | Bugün | Yemek Tanıma | Porsiyon ve Sağlık |
 |:---:|:---:|:---:|
-| <img src="screenshots/today.png" width="220"> | <img src="screenshots/add.png" width="220"> | <img src="screenshots/health.png" width="220"> |
+| <img src="screenshots/today.png" width="170"> | <img src="screenshots/add.png" width="170"> | <img src="screenshots/health.png" width="170"> |
 | **Haftalık Rapor** | **Profil** | **Hatırlatmalar** |
-| <img src="screenshots/report.png" width="220"> | <img src="screenshots/profile.png" width="220"> | <img src="screenshots/reminders.png" width="220"> |
+| <img src="screenshots/report.png" width="170"> | <img src="screenshots/profile.png" width="170"> | <img src="screenshots/reminders.png" width="170"> |
 
 ## Özellikler
 
