@@ -44,4 +44,11 @@
     </style>
 
     <style name="Theme.FoodTracker" parent="Base.Theme.FoodTracker" />
+
+    <style name="Theme.FoodTracker.Starting" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@color/light_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">#1D9E75</item>
+        <item name="postSplashScreenTheme">@style/Theme.FoodTracker</item>
+    </style>
 </resources>
